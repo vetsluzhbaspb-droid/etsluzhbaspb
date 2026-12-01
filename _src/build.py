@@ -301,7 +301,7 @@ def header(active):
     <span class="topbar__spacer"></span>
     {phone_block_header()}
     <button class="btn btn--primary btn--sm topbar__cta" type="button" data-open="callback" data-topic="Усыпление на дому">{icon("chat")}Вызвать врача</button>
-    <button class="icon-btn icon-btn--primary topbar__chat" type="button" data-open="callback" data-topic="Усыпление на дому" aria-label="Оставить заявку">{icon("chat")}</button>
+    <a class="icon-btn icon-btn--primary topbar__chat" href="tel:{PHONE_HREF}" aria-label="Позвонить и вызвать врача">{icon("phone")}</a>
     <button class="icon-btn topbar__burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Открыть меню">{icon("menu")}</button>
   </div>
   <nav class="navbar" aria-label="Основное меню">
