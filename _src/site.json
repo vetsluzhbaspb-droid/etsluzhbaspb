@@ -3,7 +3,7 @@
   "_hideEmpty": "true — незаполненные поля и блоки (телефон, врачи, отзывы, реквизиты в подвале) не выводятся; false — выводятся метки [ADD REAL …] для заполнения. В privacy/soglasie метки видны всегда.",
   "hideEmpty": true,
   "brand": "Ветслужба СПб",
-  "tagline": "Ветеринар на дом, усыпление и кремация",
+  "tagline": "Усыпление и кремация животных",
   "siteUrl": "https://vetsluzhbaspb.com/",
   "city": "Санкт-Петербург",
   "cityIn": "в Санкт-Петербурге",
@@ -42,11 +42,10 @@
   "phone": "+7-812-945-56-34",
   "whatsapp": "+79315305026",
   "telegram": "@VetSluzhbaSPB",
-  "max": "https://max.ru/u/f9LHodD0cOI2PNPf7tD1uEE5YOmcok2stvaSSk4RSRkGvGCdaM4CfFFleBE",
   "email": "VetSluzhbaSPB@yandex.ru",
-  "hours": "Круглосуточно",
+  "hours": "Ежедневно с 6:00 до 00:00",
   "openingHoursSchema": [
-    "Mo-Su 00:00-23:59"
+    "Mo-Su 06:00-23:59"
   ],
   "address": {
     "street": "",
@@ -247,7 +246,7 @@
         {
           "label": "Осмотр и консультация",
           "note": "Врач на дому",
-          "price": 2000
+          "price": 500
         },
         {
           "label": "Укол",
