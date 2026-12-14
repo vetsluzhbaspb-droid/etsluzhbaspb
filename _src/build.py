@@ -168,13 +168,13 @@ def price_from(key):
         return tok("PRICE")
     if v == 0:
         return "бесплатно"
-    return "от " + rub(v)
+    return rub(v)
 
 
 def price_cell(v):
     if not isinstance(v, (int, float)):
         return tok("PRICE")
-    return "бесплатно" if v == 0 else "от " + rub(v)
+    return "бесплатно" if v == 0 else rub(v)
 
 
 # --------------------------------------------------------------------------
@@ -573,7 +573,7 @@ def vet_prices(title="Цены на услуги ветеринара на до�
 
 def vet_min(gid=None):
     vals = [it["price"] for g in (D.get("vet") or []) if gid in (None, g["id"]) for it in g["items"] if isinstance(it.get("price"), (int, float)) and it["price"] > 0]
-    return ("от " + rub(min(vals))) if vals else tok("PRICE")
+    return (rub(min(vals))) if vals else tok("PRICE")
 
 
 def team_cards(n=4):
@@ -673,7 +673,7 @@ def zone_block(heading="h2"):
     rows = ""
     for z in D["zones"]:
         note = html.escape(z["note"]) if z["note"] else tok("SERVICE AREA")
-        price = ("без доплаты" if z["price"] == 0 else "доплата от " + rub(z["price"])) if isinstance(z["price"], (int, float)) else "доплата: " + tok("PRICE")
+        price = ("без доплаты" if z["price"] == 0 else "доплата " + rub(z["price"])) if isinstance(z["price"], (int, float)) else "доплата: " + tok("PRICE")
         rows += f'<div class="zone__row"><span class="zone__row-name"><span class="zone__dot" style="background:{z["color"]}"></span>{html.escape(z["label"])}</span><span class="zone__row-note">{note}<br>{price}</span></div>'
     return f'''<div class="zone">
       <div class="zone__text">
@@ -1145,7 +1145,7 @@ def write_seo_files(pages):
     lines = [f"# {BRAND}", "", f"> {TAGLINE}. Выездная ветеринарная служба: гуманное усыпление животных на дому по медицинским показаниям, общая и индивидуальная кремация, вывоз тела, урны и доставка праха.", "",
              "## Факты", f"- Где работаем: {ph(D['serviceArea'], 'SERVICE AREA')}", f"- Город: {ph(D['city'], 'CITY')}", f"- Часы работы: {ph(D['hours'], 'HOURS')}",
              f"- Телефон: {ph(D['phone'], 'PHONE')}", f"- E-mail: {ph(D['email'], 'EMAIL')}", f"- WhatsApp: {WA_URL or ('' if HIDE_EMPTY else '[ADD REAL WHATSAPP]')}", f"- Telegram: {TG_URL or ('' if HIDE_EMPTY else '[ADD REAL TELEGRAM]')}", *([f"- MAX: {MAX_URL}"] if MAX_URL else []),
-             f"- Цены: усыпление на дому — {('от ' + str(min_price('euth')) + ' ₽') if min_price('euth') else '[ADD REAL PRICE]'}; общая кремация — {('от ' + str(min_price('common')) + ' ₽') if min_price('common') else '[ADD REAL PRICE]'}; индивидуальная кремация — {('от ' + str(min_price('individual')) + ' ₽') if min_price('individual') else '[ADD REAL PRICE]'}",
+             f"- Цены: усыпление на дому — {(str(min_price('euth')) + ' ₽') if min_price('euth') else '[ADD REAL PRICE]'}; общая кремация — {(str(min_price('common')) + ' ₽') if min_price('common') else '[ADD REAL PRICE]'}; индивидуальная кремация — {(str(min_price('individual')) + ' ₽') if min_price('individual') else '[ADD REAL PRICE]'}",
              "- Животные: кошки, собаки, грызуны, кролики, хорьки, птицы, рептилии", "- Язык: русский", "",
              "## Основные страницы",
              f"- [Усыпление животных на дому]({SITE_URL}usyplenie.html): показания, порядок визита, подготовка, цены",

@@ -11,7 +11,7 @@
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var isNum = function (v) { return typeof v === "number" && isFinite(v); };
   var PH_PRICE = '<span class="tk">[ADD REAL PRICE]</span>';
-  var priceHtml = function (v) { return isNum(v) ? (v === 0 ? "бесплатно" : "от " + rub(v)) : PH_PRICE; };
+  var priceHtml = function (v) { return isNum(v) ? (v === 0 ? "бесплатно" : rub(v)) : PH_PRICE; };
 
   /* ---------- 1. Аналитика: события; Метрика загружается сразу, если посетитель не отказался ---------- */
   var A = C.analytics || {};
@@ -260,7 +260,7 @@
       body += '<span class="eyebrow">Предварительный расчёт</span><h3>' + (r.unknown ? "Ваш запрос стоимости" : "Ориентировочная стоимость") + "</h3>";
       body += '<div class="calc-summary">' + r.rows.map(function (row) {
         return '<div class="calc-summary__row' + (row.muted ? " calc-summary__row--muted" : "") + '"><span>' + esc(row.label) + "</span><span>" + row.value + "</span></div>";
-      }).join("") + '<div class="calc-summary__total"><span>Итого</span><strong>' + (r.unknown ? "назовём по телефону" : "от " + rub(r.total)) + "</strong></div></div>";
+      }).join("") + '<div class="calc-summary__total"><span>Итого</span><strong>' + (r.unknown ? "назовём по телефону" : rub(r.total)) + "</strong></div></div>";
       body += '<p class="calc__hint">Окончательную стоимость подтвердим до начала работы. Расчёт не является публичной офертой.</p>';
       body += '<div class="btn-row"><button type="button" class="btn btn--primary" data-open="callback" data-topic="Узнать цену" data-details="' + esc(r.summary) + '" data-booking="1">' + icon("send") + 'Отправить запрос</button><button type="button" class="btn" data-calc-restart>' + icon("arrow-left") + "Пересчитать</button></div>";
     }
@@ -313,7 +313,7 @@
     rows.push({ label: "Питомец", value: esc(petLabel), muted: true });
     parts.push("Питомец: " + petLabel);
     var add = function (label, price) {
-      if (isNum(price)) { var v = price === 0 ? "бесплатно" : "от " + rub(price); rows.push({ label: label, value: v }); total += price; parts.push(label + " — " + v); }
+      if (isNum(price)) { var v = price === 0 ? "бесплатно" : rub(price); rows.push({ label: label, value: v }); total += price; parts.push(label + " — " + v); }
       else { rows.push({ label: label, value: PH_PRICE }); unknown = true; parts.push(label); }
     };
     if (s.situation === "vet") add(C.services.euth.label, C.services.euth.prices[s.weight]);
